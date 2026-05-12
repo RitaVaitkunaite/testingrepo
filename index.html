@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Won't They Just Use the Official System? — Rita Vaitkūnaitė</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-sans:  'DM Sans', system-ui, sans-serif;
+      --color-bg-scroll:      #ffffff;
+      --color-text-primary:   #1a1a1a;
+      --color-text-secondary: #1a1a1a;
+      --color-text-muted:     rgba(26, 26, 26, 0.5);
+      --color-border:         rgba(26, 26, 26, 0.2);
+      --color-surface-strong: rgba(0, 0, 0, 0.03);
+      --text-xs:   0.72rem;
+      --text-lg:   1.125rem;
+      --text-xl:   clamp(1.5rem, 4vw, 2rem);
+      --text-2xl:  clamp(2rem, 5vw, 3rem);
+      --text-3xl:  clamp(2.5rem, 6vw, 4rem);
+      --space-2:  0.5rem;
+      --space-4:  1rem;
+      --space-6:  1.5rem;
+      --space-8:  2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-24: 6rem;
+      --transition-base: 150ms ease;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--color-bg-scroll);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TopNav ── */
+    .topnav-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; height: 48px; background: #ffffff;
+    }
+    .topnav-brand { font-family: var(--font-sans); font-size: 11px; font-weight: 500; color: #000; letter-spacing: 0.08em; text-decoration: none; }
+    .topnav-right { display: flex; align-items: center; gap: 20px; }
+    .topnav-email { font-family: var(--font-sans); font-size: 11px; font-weight: 400; color: #000; letter-spacing: 0.04em; background: none; border: none; padding: 0; cursor: pointer; text-transform: lowercase; }
+    .topnav-email:hover { opacity: 0.55; }
+    .topnav-contactBtn { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #fff; background: #000; border: none; padding: 6px 14px; text-decoration: none; }
+    @media (max-width: 1024px) {
+      .topnav-nav { padding: 0 16px; }
+      .topnav-email { display: none; }
+    }
+
+    /* ── SectionNav ── */
+    .secnav-nav { position: fixed; right: 48px; top: 130px; z-index: 40; }
+    .secnav-links { display: flex; flex-direction: column; gap: 0; }
+    .secnav-link { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 400; color: var(--color-text-muted); text-decoration: none; padding: 4px 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; transition: color var(--transition-base); }
+    .secnav-link:hover { color: var(--color-text-secondary); }
+    .secnav-active { color: var(--color-text-primary); }
+    .secnav-num { font-family: 'Roboto Mono', monospace; font-size: 0.65rem; font-weight: 400; color: var(--color-text-muted); letter-spacing: 0.05em; flex-shrink: 0; }
+    @media (max-width: 1024px) {
+      .secnav-nav { position: fixed; top: 48px; left: 0; right: 0; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .secnav-nav::-webkit-scrollbar { display: none; }
+      .secnav-links { flex-direction: row; gap: 0; padding: 0 16px; white-space: nowrap; }
+      .secnav-link { padding: 8px 20px 8px 0; }
+    }
+
+    /* ── Page wrapper ── */
+    .page { padding-top: 96px; padding-left: 48px; padding-right: 48px; padding-bottom: var(--space-24); max-width: 840px; margin: 0 auto; transform: translateX(-80px); }
+    @media (max-width: 1024px) { .page { transform: none; padding-left: 16px; padding-right: 16px; padding-top: 136px; } }
+
+    /* ── Title ── */
+    .titleSection { padding-top: var(--space-16); padding-bottom: var(--space-12); border-bottom: 1px solid var(--color-border); }
+    .title { font-family: 'Playfair Display', serif; font-size: var(--text-3xl); font-weight: 400; line-height: 1.1; color: var(--color-text-primary); margin: 0 0 var(--space-6) 0; }
+    .intro { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 400; color: var(--color-text-secondary); line-height: 1.8; max-width: 580px; margin: 0; }
+
+    /* ── Project meta ── */
+    .projectMeta { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--space-12); }
+    .projectMetaCell { padding: var(--space-4) var(--space-6) var(--space-4) 0; }
+    .projectMetaLabel { font-family: 'Roboto Mono', monospace; font-size: var(--text-xs); font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.4rem; }
+    .projectMetaValue { font-family: var(--font-sans); font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.6; }
+    @media (max-width: 1024px) {
+      .projectMeta { grid-template-columns: 1fr; }
+      .projectMetaCell { border-bottom: 1px solid var(--color-border); }
+      .projectMetaCell:last-child { border-bottom: none; }
+    }
+
+    /* ── Highlights ── */
+    .highlights { padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border); }
+    .highlightsGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: var(--space-6); }
+    .highlightCard { padding: var(--space-4); border: 1px solid #8a8a8a; }
+    .highlightTag { font-family: 'Roboto Mono', monospace; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; color: var(--color-text-muted); margin: 0 0 var(--space-4) 0; }
+    .highlightBody { font-family: var(--font-sans); font-size: 0.82rem; color: var(--color-text-secondary); line-height: 1.65; margin: 0; }
+    @media (max-width: 1024px) {
+      .highlightsGrid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Sections ── */
+    .section { padding: var(--space-16) 0; border-bottom: 1px solid var(--color-border); }
+    .sectionLabel { font-family: 'Roboto Mono', monospace; font-size: var(--text-xs); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-8) 0; }
+    .sectionTitle { font-family: 'Playfair Display', serif; font-size: var(--text-2xl); font-weight: 400; line-height: 1.2; color: var(--color-text-primary); margin: 0 0 var(--space-4) 0; }
+    .subTitle { font-family: 'Playfair Display', serif; font-size: var(--text-xl); font-weight: 400; color: var(--color-text-primary); margin: var(--space-8) 0 var(--space-2) 0; }
+    .body { font-family: var(--font-sans); font-size: 1rem; color: var(--color-text-secondary); line-height: 1.85; margin: 0 0 var(--space-4) 0; }
+
+    /* ── Sampling table ── */
+    .samplingTable { width: 100%; border-collapse: collapse; margin: var(--space-8) 0; font-size: 0.86rem; }
+    .samplingTable th { font-family: 'Roboto Mono', monospace; font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); text-align: left; padding: 0.6rem var(--space-4); border-bottom: 1px solid var(--color-border); background: var(--color-surface-strong); }
+    .samplingTable th:nth-child(2), .samplingTable td:nth-child(2) { text-align: right; }
+    .samplingTable td { font-family: var(--font-sans); padding: 0.85rem var(--space-4); border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); line-height: 1.5; vertical-align: top; }
+    .samplingTable tr:last-child td { border-bottom: none; }
+    .samplingTable td:first-child { font-weight: 500; color: var(--color-text-primary); white-space: nowrap; }
+    @media (max-width: 1024px) { .samplingTable { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+    /* ── Pain grid ── */
+    .painGrid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-8) 0; }
+    .painItem { padding: var(--space-4); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); display: flex; gap: 0.75rem; align-items: flex-start; }
+    .painItem:nth-child(even) { border-right: none; }
+    .painItem:nth-last-child(-n+2) { border-bottom: none; }
+    .painNum { font-family: var(--font-sans); font-size: 0.9rem; color: var(--color-text-muted); opacity: 0.6; flex-shrink: 0; margin-top: 0.05rem; }
+    .painText { font-family: var(--font-sans); font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.55; }
+    @media (max-width: 1024px) {
+      .painGrid { grid-template-columns: 1fr; }
+      .painItem { border-right: none; }
+      .painItem:nth-last-child(-n+2) { border-bottom: 1px solid var(--color-border); }
+      .painItem:last-child { border-bottom: none; }
+    }
+
+    /* ── Pullquote ── */
+
+
+    /* ── Papers list ── */
+    .papers { display: flex; flex-direction: column; margin: var(--space-8) 0; }
+    .paper { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); align-items: start; }
+    .paper:last-child { border-bottom: none; }
+    .paperYear { font-family: var(--font-sans); font-size: 0.78rem; color: rgba(26,26,26,0.65); font-weight: 400; padding-top: 0.15rem; }
+    .paperTitle { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.3rem; }
+    .paperDesc { font-family: var(--font-sans); font-size: 0.86rem; color: rgba(26,26,26,0.65); line-height: 1.65; margin: 0; }
+
+    /* ── Reasons grid ── */
+    .reasonsGrid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-8) 0; }
+    .reasonCard { background: #fff; padding: var(--space-4); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+    .reasonCard:nth-child(3n) { border-right: none; }
+    .reasonCard:nth-last-child(-n+3) { border-bottom: none; }
+    .reasonNum { font-family: var(--font-sans); font-size: 1rem; font-weight: 400; color: var(--color-text-muted); opacity: 0.6; line-height: 1; margin-bottom: 0.5rem; }
+    .reasonTitle { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.35rem; line-height: 1.35; }
+    .reasonDesc { font-family: var(--font-sans); font-size: 0.8rem; color: rgba(26,26,26,0.65); line-height: 1.6; margin: 0; }
+    @media (max-width: 1024px) {
+      .reasonsGrid { grid-template-columns: 1fr; }
+      .reasonCard { border-right: none; }
+      .reasonCard:nth-last-child(-n+3) { border-bottom: 1px solid var(--color-border); }
+      .reasonCard:last-child { border-bottom: none; }
+    }
+
+    /* ── Mindset split ── */
+    .mindsetSplit { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-8) 0; }
+    .mindsetColLeft { background: var(--color-surface-strong); border-right: 1px solid var(--color-border); padding: var(--space-6) var(--space-8); }
+    .mindsetColRight { padding: var(--space-6) var(--space-8); }
+    .mindsetCount { font-family: var(--font-sans); font-size: var(--text-2xl); font-weight: 400; line-height: 1; color: var(--color-text-primary); margin-bottom: 0.2rem; }
+    .mindsetType { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-6); }
+    .mindsetList { display: flex; flex-direction: column; }
+    .mindsetItem { font-family: var(--font-sans); font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.55; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); }
+    .mindsetItem:last-child { border-bottom: none; }
+    @media (max-width: 1024px) {
+      .mindsetSplit { grid-template-columns: 1fr; }
+      .mindsetColLeft { border-right: none; border-bottom: 1px solid var(--color-border); }
+    }
+
+    /* ── Research question ── */
+    .researchQuestion { padding: var(--space-16) 0; border-bottom: 1px solid var(--color-border); }
+    .rqLabel { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-6) 0; }
+    .rqText { font-family: 'Playfair Display', serif; font-size: var(--text-2xl); font-weight: 400; line-height: 1.25; color: var(--color-text-primary); max-width: 22ch; margin: 0; }
+
+    /* ── Finding callout ── */
+    .finding { background-color: #C8F135; padding: var(--space-6) var(--space-6) var(--space-8); margin: var(--space-12) 0; }
+    .findingLabel { font-family: 'Roboto Mono', monospace; font-size: var(--text-xs); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #002500; margin: 0 0 var(--space-4) 0; padding-bottom: var(--space-4); border-bottom: 1px solid #002500; }
+    .findingBody { display: flex; gap: 1rem; margin-top: var(--space-6); align-items: flex-start; }
+    .findingTag { font-family: 'Roboto Mono', monospace; font-size: 1rem; font-weight: 400; color: #002500; flex-shrink: 0; white-space: nowrap; }
+    .findingText { font-family: 'Roboto Mono', monospace; font-size: 1rem; font-weight: 400; text-transform: uppercase; color: #002500; line-height: 1.6; margin: 0; letter-spacing: 0.03em; }
+
+    /* ── Insight diagram ── */
+    .diagramSection { margin: 2rem 0; position: relative; }
+    .diagramTopGrid { display: grid; grid-template-columns: 320px 1fr; gap: 114px; align-items: start; position: relative; }
+    .diagramColTitle { text-align: center; font-family: var(--font-sans); font-size: 11px; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; color: #6e7894; margin: 0 0 42px; font-weight: 500; position: relative; }
+    .diagramColTitle::after { content: ''; display: block; height: 1px; background: var(--color-border); margin-top: 12px; width: 100%; }
+    .diagramLeftCol { position: relative; align-self: start; }
+    .diagramLeftCol::after { content: ''; position: absolute; left: 50%; top: 100px; width: 1px; height: 637px; background: var(--color-border); transform: translateX(-50%); z-index: 0; }
+    .diagramLeftCol::before { content: ''; position: absolute; left: 50%; top: 737px; transform: translateX(-50%); width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--color-border); z-index: 1; }
+    .diagramRightCol { position: relative; align-self: start; }
+    .diagramCard { background: #fff; border: 1px solid var(--color-border); text-align: center; position: relative; z-index: 2; }
+    .diagramCard h3, .diagramCard h4 { margin: 0; color: var(--color-text-primary); font-family: var(--font-sans); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+    .diagramCard p { margin: 0; color: var(--color-text-secondary); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; font-weight: 400; text-wrap: balance; }
+    .diagramLeftCard { width: 292px; min-height: 100px; padding: 20px 22px 18px; margin: 0 auto; }
+    .diagramLeftCard h3 { font-size: 16px; margin-top: 2px; margin-bottom: 10px; }
+    .diagramRightStack { position: relative; }
+    .diagramSpine { position: absolute; left: -18px; top: 62px; bottom: 64px; width: 1px; background: var(--color-border); z-index: 0; }
+    .diagramPaperCard { width: 100%; min-height: 124px; padding: 20px 28px 18px; margin-bottom: 28px; }
+    .diagramPaperCardLast { margin-bottom: 0; }
+    .diagramPaperCard::before { content: ''; position: absolute; left: -19px; top: 50%; width: 19px; height: 1px; background: var(--color-border); transform: translateY(-50%); }
+    .diagramPaperCard h4 { font-size: 15px; margin-bottom: 10px; }
+    .diagramRightArrow { width: 1px; height: 20px; background: var(--color-border); margin: 0 auto; position: relative; }
+    .diagramRightArrow::after { content: ''; position: absolute; bottom: -6px; left: -4px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--color-border); }
+    .diagramBottomLabel { text-align: center; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-muted); margin: 20px 0 14px; font-weight: 500; }
+    .diagramBottomCard { width: 100%; background: var(--color-surface-strong); text-align: center; padding: 18px 28px 20px; }
+    .diagramBottomCard h2 { margin: 0 0 10px; font-family: var(--font-sans); font-size: 17px; font-weight: 500; line-height: 1.3; color: #1A1A1A; text-wrap: balance; }
+    .diagramBottomCard p { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.35; color: var(--color-text-secondary); }
+    @media (max-width: 1024px) {
+      .diagramTopGrid { grid-template-columns: 1fr; column-gap: 0; row-gap: 24px; }
+      .diagramColTitle { margin-bottom: 0; }
+      .diagramLeftCard { width: 100%; max-width: 360px; }
+      .diagramLeftCol::after, .diagramLeftCol::before, .diagramSpine, .diagramPaperCard::before, .diagramRightArrow { display: none; }
+      .diagramPaperCard { margin-bottom: 20px; }
+    }
+
+    /* ── Reflection ── */
+    .reflection { padding: var(--space-16) 0; position: relative; }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav-nav">
+    <span class="topnav-brand">RITA VAITKŪNAITĖ</span>
+    <div class="topnav-right">
+      <button class="topnav-email">ritavaitkunaite@gmail.com</button>
+      <a class="topnav-contactBtn" href="https://www.linkedin.com/in/rita-vaitkūnaitė-62b0981b6/" target="_blank" rel="noopener noreferrer">Contact Me</a>
+    </div>
+  </nav>
+
+  <nav class="secnav-nav">
+    <div class="secnav-links">
+      <a href="#cs-overview"    class="secnav-link">Overview</a>
+      <a href="#cs-discovery"   class="secnav-link">Discovery</a>
+      <a href="#cs-pivot"       class="secnav-link">Pivot</a>
+      <a href="#cs-rq"          class="secnav-link">Research question</a>
+      <a href="#cs-literature"  class="secnav-link">Literature</a>
+      <a href="#cs-findings"    class="secnav-link">Findings</a>
+      <a href="#cs-mindsets"    class="secnav-link">Mindsets</a>
+      <a href="#cs-insight"     class="secnav-link">Insight</a>
+      <a href="#cs-next"        class="secnav-link">Next steps</a>
+      <a href="#cs-limitations" class="secnav-link">Limitations</a>
+      <a href="#cs-reflection"  class="secnav-link">Reflection</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <div class="titleSection">
+      <h1 class="title">Why Won&#8217;t They Just Use the <em>Official System?</em></h1>
+      <p class="intro">An exploratory research project into why people inside organisations constantly work around the systems built to help them – what drives it, what sustains it, and what it might take to design something they&#8217;d actually choose to use.</p>
+      <div class="projectMeta">
+        <div class="projectMetaCell">
+          <div class="projectMetaLabel">Type</div>
+          <div class="projectMetaValue">Self-directed exploratory research</div>
+        </div>
+        <div class="projectMetaCell">
+          <div class="projectMetaLabel">Methods</div>
+          <div class="projectMetaValue">Reddit analysis,<br>Thematic analysis,<br>Affinity mapping,<br>Literature review</div>
+        </div>
+        <div class="projectMetaCell">
+          <div class="projectMetaLabel">Sources</div>
+          <div class="projectMetaValue">75 Reddit threads,<br>5 academic papers</div>
+        </div>
+        <div class="projectMetaCell">
+          <div class="projectMetaLabel">Year</div>
+          <div class="projectMetaValue">2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlights -->
+    <div class="highlights" id="cs-highlights">
+      <p class="sectionLabel">Highlight</p>
+      <div class="highlightsGrid">
+        <div class="highlightCard">
+          <p class="highlightTag">[01] HIGHLIGHTS THE RESEARCH</p>
+          <p class="highlightBody">75 Reddit threads, 207 practitioner quotes, thematic analysis and affinity mapping across IT and SaaS communities.</p>
+        </div>
+        <div class="highlightCard">
+          <p class="highlightTag">[02] THE FINDING</p>
+          <p class="highlightBody">Shadow IT persists because the official path is structurally worse than the workaround — not because employees are reckless.</p>
+        </div>
+        <div class="highlightCard">
+          <p class="highlightTag">[03] THE GAP</p>
+          <p class="highlightBody">Academic research focused on employee behavior. Practitioners focused on organizational structure. The fix practitioners kept returning to — making finance a structural partner — doesn't appear anywhere in the literature.</p>
+        </div>
+        <div class="highlightCard">
+          <p class="highlightTag">[04] THE DESIGN DIRECTION</p>
+          <p class="highlightBody">Design can't fix Shadow IT — but it can build the three conditions that make the official path worth choosing: visibility into what exists, a path worth following, and offboarding that closes the loop.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 Overview -->
+    <section class="section" id="cs-overview">
+      <p class="sectionLabel">01 &nbsp; Overview</p>
+      <h2 class="sectionTitle">Looking for a real problem</h2>
+      <p class="body">I began with a narrower question: what billing and tool-management problems were people repeatedly struggling with? I went to Reddit because it&#8217;s where people are honest about frustration in ways they aren&#8217;t in surveys or interviews. I focused on four communities where software tool management was part of everyday work.</p>
+    </section>
+
+    <section class="section" id="cs-discovery">
+      <p class="sectionLabel">01 &nbsp; Discovery</p>
+      <h2 class="sectionTitle">The frustrations that kept pointing somewhere else</h2>
+      <p class="body">Across r/sysadmin, r/ITManagers, r/SaaS, and r/smallbusiness, people were talking openly about the same problems – unexpected invoices, invisible tools, budgets nobody could explain. I collected quotes from 75 threads, used AI to surface initial pain areas, then reviewed every category myself.</p>
+      <table class="samplingTable">
+        <thead><tr><th>Subreddit</th><th>Threads</th><th>Why this community</th></tr></thead>
+        <tbody>
+          <tr><td>r/sysadmin</td><td>29</td><td>Shadow IT war stories, unauthorized purchases, license tracking, and finance as a control lever – the operational frontline</td></tr>
+          <tr><td>r/ITManagers</td><td>10</td><td>Spend visibility, SaaS sprawl, and dealing with Shadow IT after the fact – the management side of the problem</td></tr>
+          <tr><td>r/SaaS</td><td>7</td><td>Subscription tracking, billing surprises, and account management – mostly from the vendor and buyer perspective</td></tr>
+          <tr><td>r/smallbusiness</td><td>3</td><td>Subscription overwhelm where one person manages everything – a different failure mode than enterprise IT</td></tr>
+          <tr><td>Other communities</td><td>26</td><td>r/cybersecurity, r/msp, r/aws, r/devops, r/azure and others – supplementary perspectives across roles and contexts</td></tr>
+        </tbody>
+      </table>
+      <p class="body">From those communities I selected 75 threads where the frustration was specific and recurring. 207 quotes collected manually, clustered through AI-assisted thematic analysis, then reviewed and revised by hand. Nine pain areas emerged.</p>
+      <table class="samplingTable">
+        <thead><tr><th>#</th><th>Pain point</th><th style="text-align:right">Quotes</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>Managers buying tools without telling IT – appearing on budgets nobody approved</td><td style="text-align:right">24</td></tr>
+          <tr><td>02</td><td>Unexpected cloud bills with no visibility into what was being spent or why</td><td style="text-align:right">17</td></tr>
+          <tr><td>03</td><td>Auto-renewal traps – 30–60 day cancellation windows teams consistently missed</td><td style="text-align:right">14</td></tr>
+          <tr><td>04</td><td>Shadow IT creating security and support nightmares IT couldn&#8217;t manage</td><td style="text-align:right">67</td></tr>
+          <tr><td>05</td><td>No way to track which licenses were actually being used</td><td style="text-align:right">18</td></tr>
+          <tr><td>06</td><td>Former employees still holding access to paid tools months after leaving</td><td style="text-align:right">11</td></tr>
+          <tr><td>07</td><td>Tool sprawl – multiple teams paying for overlapping products nobody owned</td><td style="text-align:right">28</td></tr>
+          <tr><td>08</td><td>Subscription tracking done in spreadsheets always out of date</td><td style="text-align:right">14</td></tr>
+          <tr><td>09</td><td>IT held accountable for budget overruns on tools they never chose</td><td style="text-align:right">14</td></tr>
+        </tbody>
+      </table>
+      <p class="body">But looking across all nine, the same root behavior kept surfacing underneath almost all of them.</p>
+    </section>
+
+    <!-- 02 Pivot -->
+    <section class="section" id="cs-pivot">
+      <p class="sectionLabel">02 &nbsp; The pivot</p>
+      <h2 class="sectionTitle">Shadow IT was underneath everything</h2>
+      <p class="body">All nine pain areas either were Shadow IT or existed because of it — ungoverned tools creating costs nobody approved, access nobody tracked, and accountability nobody wanted.</p>
+      <p class="body">Shadow IT wasn&#8217;t just one item on the list. It was the condition that made all nine possible. That felt like the more interesting question — not what billing problems organizations have, but why people keep bypassing the systems built to help them, and what sustains that behavior over time.</p>
+    </section>
+
+    <!-- Research Question -->
+    <section class="researchQuestion" id="cs-rq">
+      <p class="rqLabel">The research question</p>
+      <p class="rqText">Why do people constantly work around the official system — and what would it take to design one they&#8217;d actually use?</p>
+    </section>
+
+    <!-- 07 Literature -->
+    <section class="section" id="cs-literature">
+      <p class="sectionLabel">07 &nbsp; Literature review</p>
+      <h2 class="sectionTitle">5 papers across 11 years</h2>
+      <div class="papers">
+        <div class="paper"><span class="paperYear">2014</span><div><div class="paperTitle">Shadow IT: A View From Behind the Curtain</div><p class="paperDesc">Analyzed 19,633 software instances at a Fortune 500 company to understand what unauthorized software looks like inside an organization — what types were used, what security risks they introduced, and what motivated employees to install them in the first place.</p></div></div>
+        <div class="paper"><span class="paperYear">2017</span><div><div class="paperTitle">Perceptions of IT Managers on Shadow IT</div><p class="paperDesc">Interviewed 16 senior IT managers to understand how they perceive and respond to Shadow IT. The two most cited reasons employees bypass IT were speed and cost — but managers saw the solution as IT becoming more agile, more aligned with business units, and better at communicating with the people it serves.</p></div></div>
+        <div class="paper"><span class="paperYear">2020</span><div><div class="paperTitle">Shadow IT: A Systematic Literature Review</div><p class="paperDesc">Mapped the motivations behind Shadow IT from the user perspective — why employees develop their own solutions, how their technical capability shapes what kind of Shadow IT emerges, and how organizations can evaluate and manage existing instances.</p></div></div>
+        <div class="paper"><span class="paperYear">2024</span><div><div class="paperTitle">Who is the IT Department Anyway</div><p class="paperDesc">Surveyed 450 employees and interviewed 32 to understand how Shadow IT usage varies across departments and ranks. Employees often knew the policy and understood the risks — and bypassed IT anyway. Ten distinct mindsets emerged, four risk-averse and six risk-taking, showing why the same policy produces completely different behavior in different people.</p></div></div>
+        <div class="paper"><span class="paperYear">2025</span><div><div class="paperTitle">Understanding Shadow IT: IT Accessibility, Work Overload and Employee Strain</div><p class="paperDesc">Quantitative study of 385 employees across Nigeria. Both work overload and poor IT accessibility increased Shadow IT directly — but also indirectly, by increasing employee strain. The finding reframes Shadow IT not as a preference or a policy violation, but as a coping mechanism employees reach for when the official system fails to support the demands of their work.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 08 Findings (literature) -->
+    <section class="section" id="cs-findings">
+      <p class="sectionLabel">07 &nbsp; What the literature found</p>
+      <h2 class="sectionTitle">9 reasons why Shadow IT exists</h2>
+      <div class="reasonsGrid">
+        <div class="reasonCard"><div class="reasonNum">01</div><div class="reasonTitle">IT is too slow or too expensive</div><p class="reasonDesc">When employees need something and IT can&#8217;t respond fast enough, they find another way.</p></div>
+        <div class="reasonCard"><div class="reasonNum">02</div><div class="reasonTitle">Official tools are insufficient</div><p class="reasonDesc">When the approved tool doesn&#8217;t do what the job requires, employees find one that does.</p></div>
+        <div class="reasonCard"><div class="reasonNum">03</div><div class="reasonTitle">Client deadlines override policy</div><p class="reasonDesc">Employees can&#8217;t tell a client that work isn&#8217;t done because an approved tool isn&#8217;t available.</p></div>
+        <div class="reasonCard"><div class="reasonNum">04</div><div class="reasonTitle">People know the rules but break them</div><p class="reasonDesc">Most employees understand the policy and the risks. They still bypass when the official path feels worse.</p></div>
+        <div class="reasonCard"><div class="reasonNum">05</div><div class="reasonTitle">Underestimating risk</div><p class="reasonDesc">Many users assume organisational monitoring will catch anything dangerous, creating a false sense of protection.</p></div>
+        <div class="reasonCard"><div class="reasonNum">06</div><div class="reasonTitle">Personal habits blur into work</div><p class="reasonDesc">Tools people use privately – Drive, Dropbox, WhatsApp – migrate into work contexts naturally.</p></div>
+        <div class="reasonCard"><div class="reasonNum">07</div><div class="reasonTitle">Controls are easily bypassed</div><p class="reasonDesc">Even when IT tries to block tools, technically capable employees find workarounds.</p></div>
+        <div class="reasonCard"><div class="reasonNum">08</div><div class="reasonTitle">Response to overload and strain</div><p class="reasonDesc">When workload is high and tools are inadequate, employees reach for whatever works fastest.</p></div>
+        <div class="reasonCard"><div class="reasonNum">09</div><div class="reasonTitle">Fills genuine gaps</div><p class="reasonDesc">Not all Shadow IT is reckless. Some fills real gaps that official systems have failed to address.</p></div>
+      </div>
+    </section>
+
+    <!-- Mindsets -->
+    <section class="section" id="cs-mindsets">
+      <p class="sectionLabel">07 &nbsp; Why one policy never works</p>
+      <h2 class="sectionTitle">10 distinct mindsets around Shadow&nbsp;IT</h2>
+      <p class="body">The 2024 study didn&#8217;t just find that employees bypass IT – it found they do it for fundamentally different reasons. 10 distinct mindsets emerged, each with a different relationship to risk, rules, and organisational trust. A policy that works for someone who avoids Shadow IT out of genuine security awareness does nothing for someone bypassing IT because a client deadline feels more urgent than a ticket response time.</p>
+      <div class="mindsetSplit">
+        <div class="mindsetColLeft">
+          <div class="mindsetCount">4</div>
+          <div class="mindsetType">Risk-averse mindsets</div>
+          <div class="mindsetList">
+            <div class="mindsetItem">Avoids Shadow IT to stay out of trouble</div>
+            <div class="mindsetItem">Deep IT knowledge makes them aware of the risks</div>
+            <div class="mindsetItem">Lets the client or colleague carry the responsibility</div>
+            <div class="mindsetItem">Learned from past mistakes, won&#8217;t repeat them</div>
+          </div>
+        </div>
+        <div class="mindsetColRight">
+          <div class="mindsetCount">6</div>
+          <div class="mindsetType">Risk-taking mindsets</div>
+          <div class="mindsetList">
+            <div class="mindsetItem">Assumes everyone already knows the rules, skips the conversation</div>
+            <div class="mindsetItem">Thinks they don&#8217;t use Shadow IT, but they do</div>
+            <div class="mindsetItem">Assumes antivirus and anti-phishing cover everything</div>
+            <div class="mindsetItem">Bends rules when a deadline is on the line</div>
+            <div class="mindsetItem">Used Shadow IT for years without issues, feels untouchable</div>
+            <div class="mindsetItem">Uses unauthorised tools because they&#8217;re free</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Synthesis -->
+    <section class="section" id="cs-insight">
+      <p class="sectionLabel">08 &nbsp; Synthesis</p>
+      <h2 class="sectionTitle">Practitioners and literature, compared</h2>
+      <p class="body">After mapping the practitioner data against five academic papers spanning 11 years, the overlap was narrower than expected. Both sides agreed that IT needs to respond faster and that the official path needs to be genuinely better than the workaround. But the literature focused on employees — their mindsets, their training, their awareness of risk. Practitioners focused on structure — who controls the budget, who owns the decision, who is accountable when it goes wrong.</p>
+      <div class="diagramSection">
+        <div class="diagramTopGrid">
+          <div class="diagramLeftCol">
+            <div class="diagramColTitle">PRACTITIONERS</div>
+            <div class="diagramCard diagramLeftCard">
+              <h3>Fix the relationship between IT and users</h3>
+              <p>Build visibility into what exists and what it costs</p>
+              <p style="margin-top:8px">Make finance a structural partner</p>
+              <p style="margin-top:8px">Make the official path faster than the workaround</p>
+            </div>
+          </div>
+          <div class="diagramRightCol">
+            <div class="diagramColTitle">5 ACADEMIC PAPERS</div>
+            <div class="diagramRightStack">
+              <div class="diagramSpine"></div>
+              <div class="diagramCard diagramPaperCard"><h4>2014 — Shadow IT: A View From Behind the Curtain</h4><p>Technical controls + clearer policy to limit unauthorized tool use.</p></div>
+              <div class="diagramCard diagramPaperCard"><h4>2017 — Perceptions of IT Managers on Shadow IT</h4><p>Make IT more agile — deliver faster, align with business units.</p></div>
+              <div class="diagramCard diagramPaperCard"><h4>2020 — Shadow IT: A Systematic Literature Review</h4><p>Run a governance project — identify, evaluate, implement top-down.</p></div>
+              <div class="diagramCard diagramPaperCard"><h4>2024 — Who is the IT Department Anyway</h4><p>Transparent communication + tailored training — treat it as a behavior change problem.</p></div>
+              <div class="diagramCard diagramPaperCard diagramPaperCardLast"><h4>2025 — Understanding Shadow IT: IT Accessibility,<br>Work Overload and Employee Strain</h4><p>Fix the working environment — reduce overload and staff adequately.</p></div>
+            </div>
+            <div class="diagramRightArrow"></div>
+          </div>
+        </div>
+        <div class="diagramBottomLabel">AFTER 11 YEARS OF RESEARCH</div>
+        <div class="diagramBottomCard">
+          <h2>No consensus on how to fix Shadow IT.</h2>
+          <p>Each source found a real piece of the problem — but the literature focused entirely on employees, while practitioners focused on the system those employees operate in.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <p class="findingLabel">The original contribution</p>
+        <div class="findingBody">
+          <span class="findingTag">[ ! ]</span>
+          <p class="findingText">The one fix practitioners kept returning to — making finance a structural partner in how software gets bought and governed — does not appear anywhere in eleven years of academic research on Shadow IT.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Design Directions -->
+    <section class="section" id="cs-next">
+      <p class="sectionLabel">09 &nbsp; Design directions</p>
+      <h2 class="sectionTitle">Where design could start</h2>
+      <p class="body">The affinity map showed three structural failures — IT carrying accountability without control, bypass becoming the default, and a software landscape nobody could fully see. The practitioner suggestions pointed to where design could start addressing them. These three directions aren&#8217;t separate fixes. Without visibility there&#8217;s no foundation. Without a usable path there&#8217;s nothing to offboard from. Without clean offboarding, visibility degrades and the cycle starts again.</p>
+      <div class="papers">
+        <div class="paper"><span class="paperYear">01</span><div><div class="paperTitle">Visibility</div><p class="paperDesc">How might we give IT and finance a shared, accurate picture of what software exists, what it costs, and whether anyone is actually using it — so there&#8217;s a foundation to build everything else on? Without visibility, there&#8217;s no reliable foundation for governance, purchasing, or offboarding. Decisions are guesses, and risk compounds.</p></div></div>
+        <div class="paper"><span class="paperYear">02</span><div><div class="paperTitle">The official path</div><p class="paperDesc">How might we design an official IT path that&#8217;s fast, clear, and trustworthy enough that employees would choose it over a workaround — built on the visibility layer that tells us what already exists? If the official path creates friction, employees will keep routing around it. Adoption only happens when the official path is easier than the workaround.</p></div></div>
+        <div class="paper"><span class="paperYear">03</span><div><div class="paperTitle">Offboarding</div><p class="paperDesc">How might we design offboarding so that tools, access, and knowledge close cleanly when someone leaves — feeding back into the visibility layer rather than disappearing into a void? Without clean offboarding, access lingers, knowledge is lost, and visibility decays. The system resets itself — and the cycle starts again.</p></div></div>
+      </div>
+      <p class="body">Design can&#8217;t fix Shadow IT. But it can build the conditions that make the official path worth choosing.</p>
+    </section>
+
+    <!-- 09 Limitations -->
+    <section class="section" id="cs-limitations">
+      <p class="sectionLabel">09 &nbsp; Limitations</p>
+      <h2 class="sectionTitle">What this research can&#8217;t claim</h2>
+      <div class="papers">
+        <div class="paper"><span class="paperYear">01</span><div><div class="paperTitle">Reddit sampling bias.</div><p class="paperDesc">All 75 threads come from people frustrated enough to post publicly. Employees who quietly use workarounds without complaint &#8211; likely the majority &#8211; are invisible in this dataset.</p></div></div>
+        <div class="paper"><span class="paperYear">02</span><div><div class="paperTitle">No primary interviews.</div><p class="paperDesc">Every finding is secondhand. The reasons employees give for bypassing IT on Reddit may differ from what they&#8217;d say in a structured interview &#8211; or what they&#8217;d actually do in practice.</p></div></div>
+        <div class="paper"><span class="paperYear">03</span><div><div class="paperTitle">Literature spans 11 years.</div><p class="paperDesc">The oldest paper is from 2014. The tooling landscape &#8211; cloud adoption, SaaS proliferation, remote work &#8211; has shifted significantly. Some behavioural patterns may no longer hold.</p></div></div>
+        <div class="paper"><span class="paperYear">04</span><div><div class="paperTitle">Findings aren&#8217;t validated.</div><p class="paperDesc">The insight about finance as a leverage point came exclusively from Reddit. It hasn&#8217;t been tested with IT managers, finance teams, or employees directly. It&#8217;s a hypothesis for further research, not a confirmed conclusion.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 10 Reflection -->
+    <section class="reflection" id="cs-reflection">
+      <p class="sectionLabel">10 &nbsp; Reflection</p>
+      <h2 class="sectionTitle">What I took from this</h2>
+      <p class="body">This was my first self-directed research project — no brief, no framework, no team. The biggest thing it taught me wasn&#8217;t a finding; it was how to follow a thread. I started looking for billing pain and ended up in academic literature on organizational psychology. That kind of pivot only happens if you&#8217;re willing to let the data change the question.</p>
+      <p class="body">It also taught me the difference between a symptom and a root cause. Every billing complaint on Reddit turned out to be a symptom. Shadow IT was the cause. That shift in framing — from &#8220;what&#8217;s broken?&#8221; to &#8220;why does this keep happening?&#8221; — is the part of research I want to keep practicing.</p>
+    </section>
+
+  </div>
+
+  <script>
+    window.scrollTo(0, 0);
+
+    const emailBtn = document.querySelector('.topnav-email');
+    emailBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText('ritavaitkunaite@gmail.com').then(function () {
+        emailBtn.textContent = 'COPIED!';
+        setTimeout(function () { emailBtn.textContent = 'ritavaitkunaite@gmail.com'; }, 2000);
+      });
+    });
+
+    const sectionEls = document.querySelectorAll('[id^="cs-"]');
+    const navLinks   = Array.from(document.querySelectorAll('.secnav-link'));
+
+    function setActive(id) {
+      navLinks.forEach(function (link, index) {
+        const isActive = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('secnav-active', isActive);
+        const existing = link.querySelector('.secnav-num');
+        if (isActive && !existing) {
+          const num = document.createElement('span');
+          num.className = 'secnav-num';
+          num.textContent = String(index + 1).padStart(2, '0');
+          link.prepend(num);
+        } else if (!isActive && existing) {
+          existing.remove();
+        }
+      });
+    }
+
+    if (sectionEls.length > 0) setActive(sectionEls[0].id);
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '0px 0px -70% 0px', threshold: 0 }
+    );
+    sectionEls.forEach(function (el) { observer.observe(el); });
+  </script>
+
+</body>
+</html>
