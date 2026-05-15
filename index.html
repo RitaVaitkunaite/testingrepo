@@ -33,6 +33,10 @@
       --space-16: 4rem;
       --space-24: 6rem;
       --transition-base: 150ms ease;
+
+      /* Tufte margin column widths */
+      --margin-col: 160px;
+      --margin-gap: 40px;
     }
 
     body {
@@ -51,6 +55,7 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 28px; height: 48px; background: #ffffff;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
     }
     .topnav-brand { font-family: var(--font-sans); font-size: 11px; font-weight: 500; color: #000; letter-spacing: 0.08em; text-decoration: none; }
     .topnav-right { display: flex; align-items: center; gap: 20px; }
@@ -69,6 +74,29 @@
     .secnav-link:hover { color: var(--color-text-secondary); }
     .secnav-active { color: var(--color-text-primary); }
     .secnav-num { font-family: 'Roboto Mono', monospace; font-size: 0.65rem; font-weight: 400; color: var(--color-text-muted); letter-spacing: 0.05em; flex-shrink: 0; }
+    .secnav-callout {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      line-height: 1.65;
+      color: var(--color-text-muted);
+      max-width: 160px;
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+    .secnav-callout.visible { opacity: 1; }
+    .secnav-callout-label {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.35);
+      margin-bottom: 0.4rem;
+    }
+    @media (max-width: 1024px) { .secnav-callout { display: none; } }
     @media (max-width: 1024px) {
       .secnav-nav { position: fixed; top: 48px; left: 0; right: 0; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .secnav-nav::-webkit-scrollbar { display: none; }
@@ -77,8 +105,20 @@
     }
 
     /* ── Page wrapper ── */
-    .page { padding-top: 96px; padding-left: 48px; padding-right: 48px; padding-bottom: var(--space-24); max-width: 840px; margin: 0 auto; transform: translateX(-80px); }
-    @media (max-width: 1024px) { .page { transform: none; padding-left: 16px; padding-right: 16px; padding-top: 136px; } }
+    .page {
+      padding-top: 96px;
+      padding-left: 48px;
+      padding-right: 220px;
+      padding-bottom: var(--space-24);
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      column-gap: 2rem;
+      align-items: start;
+    }
+    .page > * { grid-column: 2; }
+    @media (max-width: 1024px) { .page { grid-template-columns: 1fr; padding-left: 16px; padding-right: 16px; padding-top: 136px; } .page > * { grid-column: 1; } }
 
     /* ── Title ── */
     .titleSection { padding-top: var(--space-16); padding-bottom: var(--space-12); border-bottom: 1px solid var(--color-border); }
@@ -106,15 +146,119 @@
       .highlightsGrid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* ── Sections ── */
+    /* ── Standard sections ── */
     .section { padding: var(--space-16) 0; border-bottom: 1px solid var(--color-border); }
     .sectionLabel { font-family: 'Roboto Mono', monospace; font-size: var(--text-xs); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-8) 0; }
     .sectionTitle { font-family: 'Playfair Display', serif; font-size: var(--text-2xl); font-weight: 400; line-height: 1.2; color: var(--color-text-primary); margin: 0 0 var(--space-4) 0; }
     .subTitle { font-family: 'Playfair Display', serif; font-size: var(--text-xl); font-weight: 400; color: var(--color-text-primary); margin: var(--space-8) 0 var(--space-2) 0; }
     .body { font-family: var(--font-sans); font-size: 1rem; color: var(--color-text-secondary); line-height: 1.85; margin: 0 0 var(--space-4) 0; }
 
+    /* ════════════════════════════════════════
+       TUFTE MARGIN LAYOUT
+       Used for Discovery + Synthesis sections
+       margin col (160px) | gap (40px) | body
+    ════════════════════════════════════════ */
+
+    /* Wrapper that enables the margin column */
+    .tufte-section {
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--color-border);
+      /* break out of narrow page column so callout has room */
+      width: min(100%, 1000px);
+    }
+
+    .tufte-row--two {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 0 4rem;
+      align-items: start;
+    }
+
+    /* Section header still spans full width */
+    .tufte-header {
+      margin-bottom: var(--space-8);
+    }
+
+    /* Each tufte row = one margin note paired with one content block */
+    .tufte-row {
+      display: grid;
+      grid-template-columns: var(--margin-col) 1fr;
+      gap: 0 var(--margin-gap);
+      margin-bottom: var(--space-8);
+      align-items: start;
+    }
+
+    /* The narrow left annotation */
+    .tufte-note {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      line-height: 1.6;
+      color: var(--color-text-muted);
+      padding-top: 0.2rem; /* optical align to first line of body */
+    }
+    .tufte-note strong {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.4);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Two-column: body left | callout right with clear gutter */
+    .tufte-row--two {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 0 3rem;
+      align-items: start;
+    }
+    .tufte-col-right {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--color-text-muted);
+      padding-top: 0.2rem;
+    }
+    .tufte-col-right strong {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.35);
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 1024px) {
+      .tufte-row--two { grid-template-columns: 1fr; }
+      .tufte-col-right { border-left: 2px solid var(--color-border); padding-left: 0.75rem; margin-top: 1rem; }
+    }
+
+    /* Empty margin cell (when you want no note) */
+    .tufte-empty { /* intentionally empty */ }
+
+    /* The main content area */
+    .tufte-body { min-width: 0; }
+    .tufte-body .body { margin-bottom: var(--space-4); }
+    .tufte-body .body:last-child { margin-bottom: 0; }
+
+    @media (max-width: 1024px) {
+      .tufte-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .tufte-note {
+        font-size: 0.68rem;
+        color: rgba(26,26,26,0.4);
+        margin-bottom: 0.4rem;
+        padding-top: 0;
+        border-left: 2px solid var(--color-border);
+        padding-left: 0.6rem;
+      }
+    }
+
     /* ── Sampling table ── */
-    .samplingTable { width: 100%; border-collapse: collapse; margin: var(--space-8) 0; font-size: 0.86rem; }
+    .samplingTable { width: 100%; border-collapse: collapse; margin: var(--space-4) 0 var(--space-6); font-size: 0.86rem; }
     .samplingTable th { font-family: 'Roboto Mono', monospace; font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); text-align: left; padding: 0.6rem var(--space-4); border-bottom: 1px solid var(--color-border); background: var(--color-surface-strong); }
     .samplingTable th:nth-child(2), .samplingTable td:nth-child(2) { text-align: right; }
     .samplingTable td { font-family: var(--font-sans); padding: 0.85rem var(--space-4); border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); line-height: 1.5; vertical-align: top; }
@@ -123,7 +267,7 @@
     @media (max-width: 1024px) { .samplingTable { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
 
     /* ── Pain grid ── */
-    .painGrid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-8) 0; }
+    .painGrid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-4) 0; }
     .painItem { padding: var(--space-4); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); display: flex; gap: 0.75rem; align-items: flex-start; }
     .painItem:nth-child(even) { border-right: none; }
     .painItem:nth-last-child(-n+2) { border-bottom: none; }
@@ -136,11 +280,8 @@
       .painItem:last-child { border-bottom: none; }
     }
 
-    /* ── Pullquote ── */
-
-
     /* ── Papers list ── */
-    .papers { display: flex; flex-direction: column; margin: var(--space-8) 0; }
+    .papers { display: flex; flex-direction: column; margin: var(--space-4) 0; }
     .paper { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); align-items: start; }
     .paper:last-child { border-bottom: none; }
     .paperYear { font-family: var(--font-sans); font-size: 0.78rem; color: rgba(26,26,26,0.65); font-weight: 400; padding-top: 0.15rem; }
@@ -148,7 +289,7 @@
     .paperDesc { font-family: var(--font-sans); font-size: 0.86rem; color: rgba(26,26,26,0.65); line-height: 1.65; margin: 0; }
 
     /* ── Reasons grid ── */
-    .reasonsGrid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-8) 0; }
+    .reasonsGrid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-4) 0; }
     .reasonCard { background: #fff; padding: var(--space-4); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
     .reasonCard:nth-child(3n) { border-right: none; }
     .reasonCard:nth-last-child(-n+3) { border-bottom: none; }
@@ -163,7 +304,7 @@
     }
 
     /* ── Mindset split ── */
-    .mindsetSplit { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-8) 0; }
+    .mindsetSplit { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border); overflow: hidden; margin: var(--space-4) 0; }
     .mindsetColLeft { background: var(--color-surface-strong); border-right: 1px solid var(--color-border); padding: var(--space-6) var(--space-8); }
     .mindsetColRight { padding: var(--space-6) var(--space-8); }
     .mindsetCount { font-family: var(--font-sans); font-size: var(--text-2xl); font-weight: 400; line-height: 1; color: var(--color-text-primary); margin-bottom: 0.2rem; }
@@ -222,6 +363,76 @@
       .diagramPaperCard { margin-bottom: 20px; }
     }
 
+    /* ── Pivot two-column ── */
+    .pivot-section {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .pivot-text { min-width: 0; }
+    .pivot-callout {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: var(--color-text-muted);
+      border-left: 1px solid var(--color-border);
+      padding-left: 1.25rem;
+      margin-top: 3.2rem; /* align with body text start */
+    }
+    .pivot-callout-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.35);
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 1024px) {
+      .pivot-section { grid-template-columns: 1fr; }
+      .pivot-callout { border-left: 2px solid var(--color-border); margin-top: 1rem; }
+    }
+
+    /* ── Pivot row: spans full page width, two columns inside ── */
+    .pivot-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .pivot-row .section {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    @media (max-width: 1024px) {
+      .pivot-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── Margin column notes ── */
+    .margin-note {
+      grid-column: 2;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: var(--color-text-muted);
+      border-left: 1px solid var(--color-border);
+      padding-left: 1.25rem;
+    }
+    .margin-note-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.35);
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 1024px) {
+      .margin-note { grid-column: 1; border-left: 2px solid var(--color-border); padding-left: 0.75rem; margin-bottom: 1rem; }
+    }
+
     /* ── Reflection ── */
     .reflection { padding: var(--space-16) 0; position: relative; }
   </style>
@@ -250,6 +461,7 @@
       <a href="#cs-limitations" class="secnav-link">Limitations</a>
       <a href="#cs-reflection"  class="secnav-link">Reflection</a>
     </div>
+
   </nav>
 
   <div class="page">
@@ -307,6 +519,7 @@
       <p class="body">I began with a narrower question: what billing and tool-management problems were people repeatedly struggling with? I went to Reddit because it&#8217;s where people are honest about frustration in ways they aren&#8217;t in surveys or interviews. I focused on four communities where software tool management was part of everyday work.</p>
     </section>
 
+    <!-- 01 DISCOVERY — standard layout -->
     <section class="section" id="cs-discovery">
       <p class="sectionLabel">01 &nbsp; Discovery</p>
       <h2 class="sectionTitle">The frustrations that kept pointing somewhere else</h2>
@@ -339,11 +552,15 @@
       <p class="body">But looking across all nine, the same root behavior kept surfacing underneath almost all of them.</p>
     </section>
 
-    <!-- 02 Pivot -->
-    <section class="section" id="cs-pivot">
+    <!-- 02 PIVOT -->
+    <aside style="grid-column:1; grid-row: span 1; font-family:var(--font-sans); font-size:0.72rem; line-height:1.65; color:var(--color-text-muted); padding-top: calc(var(--space-16) + 4rem);">
+      <span style="display:block; font-size:0.6rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:rgba(26,26,26,0.35); margin-bottom:0.4rem;">Callout</span>
+      Shadow IT: any software, tool, or system used within an organization without IT's knowledge or approval.
+    </aside>
+    <section class="section" id="cs-pivot" style="grid-column:2;">
       <p class="sectionLabel">02 &nbsp; The pivot</p>
       <h2 class="sectionTitle">Shadow IT was underneath everything</h2>
-      <p class="body">All nine pain areas either were Shadow IT or existed because of it — ungoverned tools creating costs nobody approved, access nobody tracked, and accountability nobody wanted.</p>
+      <p class="body" style="margin-top:var(--space-6);">All nine pain areas either were Shadow IT or existed because of it — ungoverned tools creating costs nobody approved, access nobody tracked, and accountability nobody wanted.</p>
       <p class="body">Shadow IT wasn&#8217;t just one item on the list. It was the condition that made all nine possible. That felt like the more interesting question — not what billing problems organizations have, but why people keep bypassing the systems built to help them, and what sustains that behavior over time.</p>
     </section>
 
@@ -366,7 +583,7 @@
       </div>
     </section>
 
-    <!-- 08 Findings (literature) -->
+    <!-- 08 Findings -->
     <section class="section" id="cs-findings">
       <p class="sectionLabel">07 &nbsp; What the literature found</p>
       <h2 class="sectionTitle">9 reasons why Shadow IT exists</h2>
@@ -414,7 +631,7 @@
       </div>
     </section>
 
-    <!-- 08 Synthesis -->
+    <!-- 08 SYNTHESIS — standard layout -->
     <section class="section" id="cs-insight">
       <p class="sectionLabel">08 &nbsp; Synthesis</p>
       <h2 class="sectionTitle">Practitioners and literature, compared</h2>
@@ -534,6 +751,21 @@
       { rootMargin: '0px 0px -70% 0px', threshold: 0 }
     );
     sectionEls.forEach(function (el) { observer.observe(el); });
+
+    // Show callout in right nav when pivot section is active
+    const pivotCallout = document.getElementById('pivot-callout');
+    const calloutObserver = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (pivotCallout) {
+            pivotCallout.classList.toggle('visible', entry.isIntersecting);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -30% 0px', threshold: 0 }
+    );
+    const pivotSection = document.getElementById('cs-pivot');
+    if (pivotSection) calloutObserver.observe(pivotSection);
   </script>
 
 </body>
